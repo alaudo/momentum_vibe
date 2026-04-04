@@ -76,10 +76,34 @@ export default class UIScene extends Phaser.Scene {
       gameScene.events.on('modeUpdate', this.onModeUpdate, this);
       gameScene.events.on('gameOver', this.onGameOver, this);
       gameScene.events.on('forceInsufficient', this.onForceInsufficient, this);
+
+      // Sync initial UI state — GameScene.create() emits before UIScene finishes
+      // registering listeners (it is queued first), so we pull current values here.
+      if (gameScene.forceSystem) {
+        this.onForceUpdate(gameScene.forceSystem.getPercentage());
+      }
+      this.onTurnUpdate(gameScene.turnCount || 0, gameScene.isPlayerTurn !== false, gameScene.currentPlayerIndex || 0);
+      if (gameScene.gameMode) {
+        this.onModeUpdate(gameScene.gameMode);
+      }
     }
+
+    // Remove cross-scene listeners when this scene is shut down so stale
+    // callbacks don't fire against the destroyed GameObjects on re-entry.
+    this.events.once('shutdown', () => {
+      const gs = this.scene.get('GameScene');
+      if (gs) {
+        gs.events.off('forceUpdate', this.onForceUpdate, this);
+        gs.events.off('turnUpdate', this.onTurnUpdate, this);
+        gs.events.off('modeUpdate', this.onModeUpdate, this);
+        gs.events.off('gameOver', this.onGameOver, this);
+        gs.events.off('forceInsufficient', this.onForceInsufficient, this);
+      }
+    });
   }
 
   onForceUpdate(percentage) {
+    if (!this.forceBar || !this.forceText) return;
     const w = Math.max(0, Math.floor(150 * percentage));
     this.forceBar.setSize(w, 16);
 
@@ -93,6 +117,7 @@ export default class UIScene extends Phaser.Scene {
   }
 
   onTurnUpdate(turn, isPlayerTurn, playerIndex) {
+    if (!this.turnText || !this.turnIndicator) return;
     this.turnText.setText(`TURN: ${turn}`);
     if (isPlayerTurn) {
       const label = playerIndex === 1 ? 'P2 TURN' : 'YOUR TURN';
@@ -103,10 +128,12 @@ export default class UIScene extends Phaser.Scene {
   }
 
   onModeUpdate(mode) {
+    if (!this.modeText) return;
     this.modeText.setText(mode.toUpperCase());
   }
 
   onGameOver(victory, turns, reason) {
+    if (!this.gameOverOverlay || !this.gameOverText || !this.gameOverSubText) return;
     this.gameOverOverlay.setVisible(true);
     if (victory) {
       this.gameOverText.setText('VICTORY!').setColor('#00ff88').setVisible(true);
@@ -118,6 +145,7 @@ export default class UIScene extends Phaser.Scene {
   }
 
   onForceInsufficient() {
+    if (!this.noForceText) return;
     this.tweens.add({
       targets: this.noForceText,
       alpha: { from: 1, to: 0 },
