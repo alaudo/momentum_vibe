@@ -29,7 +29,6 @@ export default class Ball {
       label: isPlayer ? 'playerBall' : 'enemyBall',
       isStatic: false,
     });
-    this.body.gameObject = this;
 
     this.graphics = gameScene.add.graphics();
     this.drawBall();
