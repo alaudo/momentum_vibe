@@ -9,8 +9,17 @@
     body { background: #1a1a2e; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
     canvas { display: block; }
   </style>
+  <!-- Import map: resolves bare specifiers for no-bundler / static hosting -->
+  <script type="importmap">
+  {
+    "imports": {
+      "phaser": "https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.esm.js",
+      "seedrandom": "https://cdn.jsdelivr.net/npm/seedrandom@3.0.5/+esm"
+    }
+  }
+  </script>
 </head>
 <body>
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
