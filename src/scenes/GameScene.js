@@ -1,4 +1,4 @@
-import Phaser from 'phaser';
+import * as Phaser from 'phaser';
 import Ball from '../entities/Ball.js';
 import ForceSystem from '../systems/ForceSystem.js';
 import HazardSystem from '../systems/HazardSystem.js';

@@ -1,4 +1,4 @@
-import Phaser from 'phaser';
+import * as Phaser from 'phaser';
 import { MISSION_TYPE, GAME_MODE } from '../constants.js';
 import { playClick } from '../audio/ZzFX.js';
 

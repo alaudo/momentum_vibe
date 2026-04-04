@@ -1,4 +1,4 @@
-import Phaser from 'phaser';
+import * as Phaser from 'phaser';
 import { COLORS } from '../constants.js';
 
 export default class UIScene extends Phaser.Scene {
