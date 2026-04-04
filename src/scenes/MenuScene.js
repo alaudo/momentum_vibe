@@ -120,8 +120,8 @@ export default class MenuScene extends Phaser.Scene {
       fontSize: '18px', color: '#ffffff', fontFamily: 'monospace', fontStyle: 'bold',
     }).setOrigin(0.5);
 
-    startBg.on('pointerover', () => startBg.setFillColor(0x00cc66));
-    startBg.on('pointerout', () => startBg.setFillColor(0x00aa55));
+    startBg.on('pointerover', () => startBg.setFillStyle(0x00cc66));
+    startBg.on('pointerout', () => startBg.setFillStyle(0x00aa55));
     startBg.on('pointerdown', () => {
       try { playClick(); } catch (e) { }
       this.startGame();
@@ -150,7 +150,7 @@ export default class MenuScene extends Phaser.Scene {
       try { playClick(); } catch (e) { }
       this.updateModeButtons();
     });
-    bg.on('pointerover', () => bg.setFillColor(0x333344));
+    bg.on('pointerover', () => bg.setFillStyle(0x333344));
     bg.on('pointerout', () => this.updateModeButtons());
 
     return { bg, txt, dtxt };
@@ -159,8 +159,8 @@ export default class MenuScene extends Phaser.Scene {
   updateModeButtons() {
     this.modeButtons.forEach(({ btn, key }) => {
       const active = key === this.selectedMode;
-      btn.bg.setFillColor(active ? 0x003322 : 0x222233);
-      btn.bg.setStrokeStyle(active ? 2 : 0, active ? 0x00ff88 : 0x333344);
+      btn.bg.setFillStyle(active ? 0x003322 : 0x222233);
+      btn.bg.setStrokeStyle(active ? 2 : 1, active ? 0x00ff88 : 0x333344);
       btn.txt.setColor(active ? '#00ff88' : '#aaaacc');
     });
   }

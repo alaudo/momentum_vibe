@@ -517,7 +517,8 @@ export default class GameScene extends Phaser.Scene {
     this.time.delayedCall(3000, () => {
       if (this.gameMode === GAME_MODE.ROGUE) {
         const newDiff = Math.min(5, this.difficulty + 1);
-        const newSeed = `${Date.now()}-${newDiff}`;
+        const baseName = this.seed.split('-')[0] || 'rogue';
+        const newSeed = `${baseName}-${newDiff}`;
         this.scene.restart({ mode: this.gameMode, seed: newSeed, difficulty: newDiff });
       } else {
         this.scene.start('MenuScene');

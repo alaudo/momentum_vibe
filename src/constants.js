@@ -1,5 +1,7 @@
 export const TILE_SIZE = 16;
-export const INTERNAL_TILE = 10;
+// INTERNAL_TILE_SIZE: the GDD specifies 10x10 internal units per tile;
+// TILE_SIZE scales this to 16 display pixels (TILE_SIZE / INTERNAL_TILE_SIZE = 1.6 scale factor).
+export const INTERNAL_TILE_SIZE = 10;
 export const GRID_WIDTH = 50;
 export const GRID_HEIGHT = 50;
 export const WORLD_WIDTH = TILE_SIZE * GRID_WIDTH;

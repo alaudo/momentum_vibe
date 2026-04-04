@@ -88,8 +88,8 @@ export default class CampaignScene extends Phaser.Scene {
     if (unlocked) {
       bg.setStrokeStyle(1, completed ? 0x00ff88 : 0x333355);
       bg.setInteractive({ useHandCursor: true });
-      bg.on('pointerover', () => bg.setFillColor(completed ? 0x004433 : 0x333344));
-      bg.on('pointerout', () => bg.setFillColor(completed ? 0x003322 : 0x222233));
+      bg.on('pointerover', () => bg.setFillStyle(completed ? 0x004433 : 0x333344));
+      bg.on('pointerout', () => bg.setFillStyle(completed ? 0x003322 : 0x222233));
       bg.on('pointerdown', () => {
         try { playClick(); } catch (e) { }
         this.startMission(mission);

@@ -20,4 +20,4 @@ const config = {
   scene: [BootScene, MenuScene, GameScene, UIScene, CampaignScene],
 };
 
-new Phaser.Game(config);
+window.game = new Phaser.Game(config);
