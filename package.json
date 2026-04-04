@@ -1,0 +1,17 @@
+{
+  "name": "momentum-stranded",
+  "version": "1.0.0",
+  "description": "Momentum: Stranded - A sci-fi survival top-down physics game",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "phaser": "^3.60.0",
+    "seedrandom": "^3.0.5"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
